@@ -156,10 +156,32 @@ export default function Pregunta3_2() {
   }, []);
 
   if (loading)
-    return <div className={styles.scanView_P3}>Cargando datos...</div>;
+    return (
+      <div className={styles.container_P3}>
+        <div className={styles["contenedor-censo_P3"]}>
+          Censo de equipos de cómputo - Plataforma y tipo procesador
+        </div>
+        <div className={styles["pregunta-cuadro_P3"]}>
+          Cantidad de población beneficiada por plataforma y tipo de procesador.
+          <ToggleButton />
+        </div>
+        <div className={styles.scanView_P3}>Cargando datos...</div>
+      </div>
+    );
 
   if (!data)
-    return <div className={styles.scanView_P3}>Error al cargar los datos.</div>;
+    return (
+      <div className={styles.container_P3}>
+        <div className={styles["contenedor-censo_P3"]}>
+          Censo de equipos de cómputo - Plataforma y tipo procesador
+        </div>
+        <div className={styles["pregunta-cuadro_P3"]}>
+          Cantidad de población beneficiada por plataforma y tipo de procesador.
+          <ToggleButton />
+        </div>
+        <div className={styles.scanView_P3}>Error al cargar los datos.</div>
+      </div>
+    );
 
   const currentData = data[activeTab];
 

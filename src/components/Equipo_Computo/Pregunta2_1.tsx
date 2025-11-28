@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
 import "./pregunta2_1.module.scss"; // 👈 Importamos los estilos
 

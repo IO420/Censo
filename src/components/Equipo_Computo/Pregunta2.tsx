@@ -55,6 +55,7 @@ function transformPlatform(raw: RawOsEntry[]): OsEntry[] {
 export default function Pregunta2() {
   const [activeTab, setActiveTab] = useState<PlatformKey>("pc-desktop");
   const [data, setData] = useState<PlatformData | null>(null);
+  const [loading, setLoading] = useState(true);
 
   // ✔ GET AXIOS PROFESIONAL
   useEffect(() => {
@@ -79,10 +80,41 @@ export default function Pregunta2() {
 
         setData(formatted);
       })
-      .catch((err) => console.error("Error cargando datos", err));
+      .catch((err) => console.error("Error cargando datos", err))
+      .finally(() => {
+        setLoading(false);
+      });
   }, []);
 
-  if (!data) return <div>Cargando datos...</div>;
+  if (loading)
+    return (
+      <div className={styles.container_P1}>
+        <div className={styles["contenedor-censo_p1"]}>
+          Censo de equipos de cómputo - Sitema Operativo
+        </div>
+
+        <div className={styles["pregunta-cuadro_p1"]}>
+          Número de equipos de cómputo por cada categoría y perfil de usuario.
+          <ToggleButton />
+        </div>
+        <div>Cargando datos...</div>
+      </div>
+    );
+
+  if (!data)
+    return (
+      <div className={styles.container_P1}>
+        <div className={styles["contenedor-censo_p1"]}>
+          Censo de equipos de cómputo - Sitema Operativo
+        </div>
+
+        <div className={styles["pregunta-cuadro_p1"]}>
+          Número de equipos de cómputo por cada categoría y perfil de usuario.
+          <ToggleButton />
+        </div>
+        <div className={styles.scanView_P3}>Error al cargar los datos.</div>
+      </div>
+    );
 
   const currentData = data[activeTab];
 
