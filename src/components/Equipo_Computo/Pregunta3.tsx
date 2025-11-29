@@ -119,7 +119,7 @@ export default function Pregunta3_2() {
   const [data, setData] = useState<PlatformData | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  const cargarDatos = async (baja: boolean) => {
     const token = Cookies.get("token");
     if (!token) {
       console.error("Token no encontrado");
@@ -127,11 +127,13 @@ export default function Pregunta3_2() {
       return;
     }
 
+    const body = baja ? ["BAJA"] : ["EN DESUSO", "EN USO"];
+
     const headers = { Authorization: `Bearer ${token}` };
     axios
       .post(
         `${process.env.NEXT_PUBLIC_API_URL}/equipos/reporte/tipoEquipos_procesador`,
-        ["EN DESUSO", "EN USO"],
+        body,
         { headers }
       )
       .then((res) => {
@@ -153,6 +155,10 @@ export default function Pregunta3_2() {
       .finally(() => {
         setLoading(false);
       });
+  };
+
+  useEffect(() => {
+    cargarDatos(false);
   }, []);
 
   if (loading)
@@ -163,7 +169,11 @@ export default function Pregunta3_2() {
         </div>
         <div className={styles["pregunta-cuadro_P3"]}>
           Cantidad de población beneficiada por plataforma y tipo de procesador.
-          <ToggleButton />
+          <ToggleButton
+            onChange={(estado) => {
+              cargarDatos(estado);
+            }}
+          />
         </div>
         <div className={styles.scanView_P3}>Cargando datos...</div>
       </div>
@@ -177,7 +187,11 @@ export default function Pregunta3_2() {
         </div>
         <div className={styles["pregunta-cuadro_P3"]}>
           Cantidad de población beneficiada por plataforma y tipo de procesador.
-          <ToggleButton />
+          <ToggleButton
+            onChange={(estado) => {
+              cargarDatos(estado);
+            }}
+          />
         </div>
         <div className={styles.scanView_P3}>Error al cargar los datos.</div>
       </div>
@@ -193,7 +207,11 @@ export default function Pregunta3_2() {
 
       <div className={styles["pregunta-cuadro_P3"]}>
         Cantidad de población beneficiada por plataforma y tipo de procesador.
-        <ToggleButton />
+        <ToggleButton
+          onChange={(estado) => {
+            cargarDatos(estado);
+          }}
+        />
       </div>
       <div className={styles.scanView_P3}>
         <div className={styles.mainContent_P3}>

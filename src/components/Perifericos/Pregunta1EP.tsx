@@ -36,87 +36,84 @@ export default function Pregunta1EP() {
 
   const api_url = process.env.NEXT_PUBLIC_API_URL;
 
-  useEffect(() => {
+  const cargarDatos = async (baja: boolean) => {
     const token = Cookies.get("token");
     const headers = { Authorization: `Bearer ${token}` };
 
-    axios
-      .post(
+    const body = baja ? ["BAJA"] : ["EN DESUSO", "EN USO"];
+
+    try {
+      const res = await axios.post(
         `${api_url}/equipos/reporte/equipos_impesion_group/impresoras`,
-        ["EN DESUSO", "EN USO"],
-        {
-          headers,
+        body,
+        { headers }
+      );
+
+      const data = res.data;
+
+      const valores = {
+        inyeccionTinta: "0",
+        laserPequenaBN: "0",
+        matrizPuntos: "0",
+        laserAltoVolumenBN: "0",
+        laserPequenaColor: "0",
+        multifuncionales: "0",
+        laserAltoVolumenColor: "0",
+        impresora3D: "0",
+        plotter: "0",
+        credencial: "0",
+        termica: "0",
+      };
+
+      data.forEach((item: any) => {
+        const uso = item.periferico.toUpperCase().trim();
+        const total = item.total ?? "0";
+
+        switch (uso) {
+          case "INYECCIÓN TINTA":
+            valores.inyeccionTinta = total;
+            break;
+          case "LÁSER PEQUEÑA B/N":
+            valores.laserPequenaBN = total;
+            break;
+          case "MATRIZ DE PUNTOS":
+            valores.matrizPuntos = total;
+            break;
+          case "LÁSER DE ALTO VOLUMEN B/N":
+            valores.laserAltoVolumenBN = total;
+            break;
+          case "LÁSER PEQUEÑA COLOR":
+            valores.laserPequenaColor = total;
+            break;
+          case "MULTIFUNCIONALES":
+            valores.multifuncionales = total;
+            break;
+          case "LÁSER DE ALTO VOLUMEN COLOR":
+            valores.laserAltoVolumenColor = total;
+            break;
+          case "3D":
+            valores.impresora3D = total;
+            break;
+          case "IMPRESORA CREDENCIALES":
+            valores.credencial = total;
+            break;
+          case "IMPRESORA TÉRMICA":
+            valores.termica = total;
+            break;
+          case "PLOTTER":
+            valores.plotter = total;
+            break;
         }
-      )
-      .then((res) => {
-        const data = res.data;
-
-        const valores = {
-          inyeccionTinta: "0",
-          laserPequenaBN: "0",
-          matrizPuntos: "0",
-          laserAltoVolumenBN: "0",
-          laserPequenaColor: "0",
-          multifuncionales: "0",
-          laserAltoVolumenColor: "0",
-          impresora3D: "0",
-          plotter: "0",
-          credencial: "0",
-          termica: "0",
-        };
-
-        data.forEach((item: any) => {
-          const uso = item.periferico.toUpperCase().trim();
-          const total = item.total ?? "0";
-
-          switch (uso) {
-            case "INYECCIÓN TINTA":
-              valores.inyeccionTinta = total;
-              break;
-
-            case "LÁSER PEQUEÑA B/N":
-              valores.laserPequenaBN = total;
-              break;
-
-            case "MATRIZ DE PUNTOS":
-              valores.matrizPuntos = total;
-              break;
-
-            case "LÁSER DE ALTO VOLUMEN B/N":
-              valores.laserAltoVolumenBN = total;
-              break;
-
-            case "LÁSER PEQUEÑA COLOR":
-              valores.laserPequenaColor = total;
-              break;
-
-            case "MULTIFUNCIONALES":
-              valores.multifuncionales = total;
-              break;
-
-            case "LÁSER DE ALTO VOLUMEN COLOR":
-              valores.laserAltoVolumenColor = total;
-              break;
-            case "3D":
-              valores.impresora3D = total;
-              break;
-            case "IMPRESORA CREDENCIALES":
-              valores.credencial = total;
-              break;
-            case "IMPRESORA TÉRMICA":
-              valores.termica = total;
-              break;
-            case "PLOTTER":
-              valores.plotter = total;
-              break;
-          }
-        });
-
-        setEquipos(valores);
-      })
-      .catch((err) => {
-        console.error("Error:", err);
       });
+
+      setEquipos(valores);
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  };
+
+  useEffect(() => {
+    cargarDatos(false);
   }, []);
 
   return (
@@ -127,7 +124,11 @@ export default function Pregunta1EP() {
 
       <div className="pregunta-cuadro">
         Equipos de impresión.
-        <ToggleButton />
+        <ToggleButton
+          onChange={(estado) => {
+            cargarDatos(estado);
+          }}
+        />
       </div>
 
       <div className={style.grid}>

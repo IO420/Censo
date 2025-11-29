@@ -26,14 +26,16 @@ export default function Pregunta2EP() {
 
   const api_url = process.env.NEXT_PUBLIC_API_URL;
 
-  useEffect(() => {
+  const cargarDatos = async (baja: boolean) => {
     const token = Cookies.get("token");
     const headers = { Authorization: `Bearer ${token}` };
+
+    const body = baja ? ["BAJA"] : ["EN DESUSO", "EN USO"];
 
     axios
       .post(
         `${api_url}/equipos/reporte/contar_periferico_tipoUso/impresoras`,
-        ["EN DESUSO", "EN USO"],
+        body,
         {
           headers,
         }
@@ -97,13 +99,21 @@ export default function Pregunta2EP() {
       .catch((err) => {
         console.error("Error:", err);
       });
+  };
+
+  useEffect(() => {
+    cargarDatos(false);
   }, []);
 
   return (
     <div className={styles.container_P2}>
       <div className="pregunta-cuadro">
         Equipos de impresión de acuerdo con la población universitaria.
-        <ToggleButton />
+        <ToggleButton
+          onChange={(estado) => {
+            cargarDatos(estado);
+          }}
+        />
       </div>
 
       <div className={styles.row_P2}>

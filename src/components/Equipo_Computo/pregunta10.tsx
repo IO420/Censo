@@ -15,7 +15,7 @@ export default function Pregunta10() {
 
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  const cargarDatos = async (baja: boolean) => {
     const token = Cookies.get("token");
     if (!token) {
       console.error("Token no encontrado");
@@ -23,10 +23,12 @@ export default function Pregunta10() {
       return;
     }
 
+    const body = baja ? ["BAJA"] : ["EN DESUSO", "EN USO"];
+
     axios
       .post<number[]>(
         `${process.env.NEXT_PUBLIC_API_URL}/equipos/reporte/garantia`,
-        ["EN DESUSO", "EN USO"],
+        body,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -47,6 +49,10 @@ export default function Pregunta10() {
       .finally(() => {
         setLoading(false);
       });
+  };
+
+  useEffect(() => {
+    cargarDatos(false);
   }, []);
 
   if (loading) {
@@ -57,7 +63,11 @@ export default function Pregunta10() {
     <>
       <div className="pregunta-cuadro">
         Equipos de cómputo que tienen garantía de proveedoro.
-        <ToggleButton />
+        <ToggleButton
+          onChange={(estado) => {
+            cargarDatos(estado);
+          }}
+        />
       </div>
 
       <div className="tabla-contenedor">

@@ -72,16 +72,15 @@ export default function Pregunta7() {
     return [pct(menores2), pct(entre2_3), pct(entre4_5), pct(mayores6)];
   };
 
-  // ------------------------------
-  // CARGA DE DATOS
-  // ------------------------------
-  useEffect(() => {
+  const cargarDatos = async (baja: boolean) => {
     const token = Cookies.get("token");
+
+    const body = baja ? ["BAJA"] : ["EN DESUSO", "EN USO"];
 
     axios
       .post<RespuestaAntiguedad>(
         `${api_url}/equipos/reporte/contar_perifericos_antiguedad`,
-        ["EN DESUSO", "EN USO"],
+        body,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -99,6 +98,10 @@ export default function Pregunta7() {
       })
       .catch((err) => console.error("Error cargando datos:", err))
       .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    cargarDatos(false);
   }, []);
 
   const calcularTotalFila = (valores: string[]) =>
@@ -112,7 +115,11 @@ export default function Pregunta7() {
 
       <div className="pregunta-cuadro">
         Antigüedad que tienen los equipos periféricos del área universitaria.
-        <ToggleButton />
+        <ToggleButton
+          onChange={(estado) => {
+            cargarDatos(estado);
+          }}
+        />
       </div>
 
       <div className="tabla-contenedor">

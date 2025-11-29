@@ -48,7 +48,7 @@ export default function Pregunta1() {
 
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  const cargarDatos = async (baja: boolean) => {
     const token = Cookies.get("token");
     if (!token) {
       console.error("Token no encontrado");
@@ -56,10 +56,12 @@ export default function Pregunta1() {
       return;
     }
 
+    const body = baja ? ["BAJA"] : ["EN DESUSO", "EN USO"];
+
     axios
       .post<RawEntry[]>(
         `${process.env.NEXT_PUBLIC_API_URL}/equipos/reporte/tipoEquipos_tipoUso`,
-        ["EN DESUSO", "EN USO"],
+        body,
         { headers: { Authorization: `Bearer ${token}` } }
       )
       .then((res) => {
@@ -87,6 +89,10 @@ export default function Pregunta1() {
       })
       .catch((err) => console.error("Error al cargar datos", err))
       .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    cargarDatos(false);
   }, []);
 
   const renderTabla = (tablaIndex: number) => {
@@ -168,7 +174,11 @@ export default function Pregunta1() {
 
       <div className={style["pregunta-cuadro"]}>
         Número de equipos de cómputo por cada categoría y perfil de usuario.
-        <ToggleButton />
+        <ToggleButton
+          onChange={(estado) => {
+            cargarDatos(estado);
+          }}
+        />
       </div>
 
       <div className={style["contenedor-tablas"]}>

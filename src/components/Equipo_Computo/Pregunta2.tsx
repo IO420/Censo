@@ -57,14 +57,15 @@ export default function Pregunta2() {
   const [data, setData] = useState<PlatformData | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // ✔ GET AXIOS PROFESIONAL
-  useEffect(() => {
+  const cargarDatos = async (baja: boolean) => {
     const token = Cookies.get("token");
     const headers = { Authorization: `Bearer ${token}` };
+
+    const body = baja ? ["BAJA"] : ["EN DESUSO", "EN USO"];
     axios
       .post(
         `${process.env.NEXT_PUBLIC_API_URL}/equipos/reporte/tipoEquipos_sistemasOperativos`,
-        ["EN DESUSO", "EN USO"],
+        body,
         { headers }
       )
       .then((res) => {
@@ -84,6 +85,10 @@ export default function Pregunta2() {
       .finally(() => {
         setLoading(false);
       });
+  };
+
+  useEffect(() => {
+    cargarDatos(false);
   }, []);
 
   if (loading)
@@ -94,8 +99,12 @@ export default function Pregunta2() {
         </div>
 
         <div className={styles["pregunta-cuadro_p1"]}>
-          Número de equipos de cómputo por cada categoría y perfil de usuario.
-          <ToggleButton />
+          Número de sistemas Operativos por cada categoría y perfil de usuario.
+          <ToggleButton
+            onChange={(estado) => {
+              cargarDatos(estado);
+            }}
+          />
         </div>
         <div>Cargando datos...</div>
       </div>
@@ -109,8 +118,12 @@ export default function Pregunta2() {
         </div>
 
         <div className={styles["pregunta-cuadro_p1"]}>
-          Número de equipos de cómputo por cada categoría y perfil de usuario.
-          <ToggleButton />
+          Número de sistemas Operativos por cada categoría y perfil de usuario.
+          <ToggleButton
+            onChange={(estado) => {
+              cargarDatos(estado);
+            }}
+          />
         </div>
         <div className={styles.scanView_P3}>Error al cargar los datos.</div>
       </div>
@@ -125,8 +138,12 @@ export default function Pregunta2() {
       </div>
 
       <div className={styles["pregunta-cuadro_p1"]}>
-        Número de equipos de cómputo por cada categoría y perfil de usuario.
-        <ToggleButton />
+        Número de sistemas Operativos por cada categoría y perfil de usuario.
+        <ToggleButton
+          onChange={(estado) => {
+            cargarDatos(estado);
+          }}
+        />
       </div>
       <div className={styles.scanView_P1}>
         <div className={styles["main-content_P1"]}>

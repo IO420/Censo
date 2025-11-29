@@ -20,14 +20,16 @@ export default function Pregunta8() {
 
   const api_url = process.env.NEXT_PUBLIC_API_URL;
 
-  useEffect(() => {
+  const cargarDatos = async (baja: boolean) => {
     const token = Cookies.get("token");
     const headers = { Authorization: `Bearer ${token}` };
+
+    const body = baja ? ["BAJA"] : ["EN DESUSO", "EN USO"];
 
     axios
       .post(
         `${api_url}/equipos/reporte/contar_proyecto`,
-        ["EN DESUSO", "EN USO"],
+        body,
         { headers }
       )
       .then((res) => {
@@ -41,6 +43,10 @@ export default function Pregunta8() {
       .catch((err) => {
         console.error("Error cargando datos:", err);
       });
+  };
+
+  useEffect(() => {
+    cargarDatos(false);
   }, []);
 
   const sortedData = React.useMemo(() => {
@@ -91,7 +97,11 @@ export default function Pregunta8() {
       </div>
       <div className="pregunta-cuadro">
         Numero de proyectos.
-        <ToggleButton />
+        <ToggleButton
+          onChange={(estado) => {
+            cargarDatos(estado);
+          }}
+        />
       </div>
       <div className="controls">
         <div className="show-records">

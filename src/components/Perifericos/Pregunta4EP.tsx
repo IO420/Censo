@@ -22,13 +22,16 @@ export default function Pregunta4EP() {
 
   const api_url = process.env.NEXT_PUBLIC_API_URL;
 
-  useEffect(() => {
+  const cargarDatos = async (baja: boolean) => {
     const token = Cookies.get("token");
     const headers = { Authorization: `Bearer ${token}` };
+
+    const body = baja ? ["BAJA"] : ["EN DESUSO", "EN USO"];
+
     axios
       .post(
         `${api_url}/equipos/reporte/equipos_impesion_group/dijitales`,
-        ["EN DESUSO", "EN USO"],
+        body,
         {
           headers,
         }
@@ -72,6 +75,10 @@ export default function Pregunta4EP() {
       .catch((err) => {
         console.error("Error:", err);
       });
+  };
+
+  useEffect(() => {
+    cargarDatos(false);
   }, []);
 
   return (
@@ -82,7 +89,11 @@ export default function Pregunta4EP() {
 
       <div className="pregunta-cuadro">
         Número de equipos de digitalización.
-        <ToggleButton />
+        <ToggleButton
+          onChange={(estado) => {
+            cargarDatos(estado);
+          }}
+        />
       </div>
 
       <div className="grid">
