@@ -847,7 +847,7 @@ export default function Editar() {
                 maxLength={100}
                 rows={5}
                 className="textAreaLarge"
-                placeholder="Maximo 200 caracteres"
+                placeholder="Maximo 100 caracteres"
               />
             </div>
 
