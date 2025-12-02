@@ -430,7 +430,9 @@ export default function Page() {
                 type="text"
                 placeholder="Ingresa serie"
                 value={formData.serie}
-                onChange={(e) => handleInputChange("serie", e.target.value)}
+                onChange={(e) =>
+                  handleInputChange("serie", e.target.value.toUpperCase())
+                }
               />
             </div>
             <div className="formGroup">
@@ -662,7 +664,7 @@ export default function Page() {
             <div className="formGroup">
               <label>Lugar</label>
               <textarea
-                placeholder="Ingresa lugar"
+                placeholder="Maximo 200 caracteres"
                 value={formData.lugar}
                 onChange={(e) => handleInputChange("lugar", e.target.value)}
                 maxLength={200}

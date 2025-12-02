@@ -385,6 +385,16 @@ export default function Editar() {
       }
     }
 
+    if ((formData.lugar).length > 200) {
+      toast.error("Inventario no encontrado");
+      return;
+    }
+
+    if ((formData.observaciones).length > 200) {
+      toast.error("Inventario no encontrado");
+      return;
+    }
+
     const token = Cookies.get("token");
     const headers = { Authorization: `Bearer ${token}` };
 
@@ -654,7 +664,7 @@ export default function Editar() {
                 </select>
               </div>
             )}
-            
+
             {mostrarCamposComputadora && (
               <>
                 <div className="formGroup">
@@ -823,6 +833,7 @@ export default function Editar() {
                 maxLength={200}
                 rows={5}
                 className="textAreaLarge"
+                placeholder="Maximo 200 caracteres"
               />
             </div>
 
@@ -833,9 +844,10 @@ export default function Editar() {
                 onChange={(e) =>
                   setFormData({ ...formData, observaciones: e.target.value })
                 }
-                maxLength={200}
+                maxLength={100}
                 rows={5}
                 className="textAreaLarge"
+                placeholder="Maximo 200 caracteres"
               />
             </div>
 
