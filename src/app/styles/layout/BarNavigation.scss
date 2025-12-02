@@ -32,6 +32,10 @@
   cursor: pointer;
   padding: 10px;
   margin-right: 10px;
+  z-index: 10;
+  background-color: #fff;
+  border-radius: 4px;
+  max-width: 45px;
 }
 
 .menuToggle div {
@@ -50,22 +54,6 @@
   position: relative;
   z-index: 1;
   border-radius: 4px 4px 0 0;
-}
-
-.subMenu ul {
-  opacity: 0;
-  max-height: 0;
-  position: absolute;
-  flex-direction: column;
-  min-width: 200px;
-  max-width: 300px;
-  left: 0;
-  background-color: #003e79;
-  transition: opacity 0.4s ease, max-height 0.4s ease;
-}
-
-.subMenu ul a {
-  display: none;
 }
 
 .subMenu:hover ul {
@@ -125,13 +113,16 @@
     display: flex;
     position: relative;
     align-items: end;
+    height: fit-content;
     transition: transform 0.3s ease;
   }
 
   .barNavigation {
     font-size: 15px;
-    display: block;
+    display: flex;
     padding: 0;
+    height: 100%;
+    max-height: 100%;
     width: 100%;
   }
 
@@ -152,6 +143,8 @@
     display: flex;
     width: 100vw;
     z-index: 3;
+    top: 100%;
+    background-color: #fff;
   }
 
   .barNavigation li:hover {
@@ -169,7 +162,6 @@
   }
 
   .logout-button {
-    margin-top: 10px;
     padding: 6px 12px;
     max-width: 180px;
   }

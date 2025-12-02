@@ -94,3 +94,18 @@ select {
   background-repeat: no-repeat;
   background-size: 12px;
 }
+//overwrite css toaster
+[data-rht-toaster] {
+  bottom: auto !important;
+  right: auto !important;
+  max-width: 100% !important;
+  width: auto !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 480px) {
+  [data-rht-toaster] {
+    left: 8px !important;
+    top: 8px !important;
+  }
+}

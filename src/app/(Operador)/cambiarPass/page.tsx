@@ -7,30 +7,14 @@ import Cookies from "js-cookie";
 import "../../styles/layout/ForgotPasswordPage.scss";
 
 export default function UpdateUserPage() {
-  const [nombre, setNombre] = useState("");
   const [contrasenaN, setContrasenaN] = useState("");
   const [contrasenaV, setContrasenaV] = useState("");
   const [loading, setLoading] = useState(false);
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!nombre && !contrasenaV && !contrasenaN) {
+    if ( !contrasenaV && !contrasenaN) {
       toast.error("No hay cambios realizados");
-      return;
-    }
-
-    if (!nombre && !contrasenaV) {
-      toast.error("Coloca la contraseña actual");
-      return;
-    }
-
-    if (!nombre && !contrasenaV) {
-      toast.error("");
-      return;
-    }
-
-    if (nombre && nombre.trim().length < 3) {
-      toast.error("El nombre debe tener al menos 3 caracteres.");
       return;
     }
 
@@ -50,10 +34,6 @@ export default function UpdateUserPage() {
       const token = Cookies.get("token");
       const headers = { Authorization: `Bearer ${token}` };
       const body: any = {};
-
-      if (nombre && nombre.trim() !== "") {
-        body.nombre = nombre;
-      }
 
       if (contrasenaN && contrasenaN.trim() !== "") {
         body.contraseñaN = contrasenaN;
@@ -88,18 +68,9 @@ export default function UpdateUserPage() {
       <div className="forgot-form-container">
         <h1>Actualiza tus datos</h1>
         <form onSubmit={handleSubmit} className="forgot-form">
-          <div>
-            <label>Nombre (opcional)</label>
-            <input
-              type="text"
-              placeholder="Nuevo nombre"
-              value={nombre}
-              onChange={(e) => setNombre(e.target.value)}
-            />
-          </div>
 
           <div>
-            <label>Nueva contraseña (opcional)</label>
+            <label>Nueva contraseña</label>
             <input
               type="password"
               placeholder="Nueva contraseña"
