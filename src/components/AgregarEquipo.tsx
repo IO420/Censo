@@ -454,7 +454,9 @@ export default function Page() {
                 type="text"
                 placeholder="Ingresa modelo"
                 value={formData.modelo}
-                onChange={(e) => handleInputChange("modelo", e.target.value)}
+                onChange={(e) =>
+                  handleInputChange("modelo", e.target.value.toUpperCase())
+                }
               />
             </div>
             <div className="formGroup">
