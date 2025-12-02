@@ -566,7 +566,7 @@ export default function Editar() {
                 value={formData.modelo}
                 placeholder="Ingresa modelo"
                 onChange={(e) =>
-                  setFormData({ ...formData, modelo: e.target.value })
+                  setFormData({ ...formData, modelo: e.target.value.toUpperCase() })
                 }
               />
             </div>
@@ -765,7 +765,6 @@ export default function Editar() {
                 placeholder="Selecciona una Adscripción"
               />
             </div>
-            
           </div>
 
           {/* Columna 3 */}
