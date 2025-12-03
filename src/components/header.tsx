@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
 function Header() {
   const pathname = usePathname();
 
-  const publicNav = ["/escaner", "/agregarEquipo", "/editar", "/cambiarPass"];
+  const publicNav = ["/escaner", "/agregarEquipo", "/editar", "/cambiarPass","/historial"];
   const privateNav = ["/equipoComputo", "/crearCuenta", "/perifericos"];
 
   return (

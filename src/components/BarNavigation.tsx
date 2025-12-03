@@ -40,6 +40,11 @@ function BarNavigation() {
           </Link>
         </li>
         <li className="subMenu" onClick={toggleMenu}>
+          <Link href="/historial" className="links">
+            <span>Historial</span>
+          </Link>
+        </li>
+        <li className="subMenu" onClick={toggleMenu}>
           <Link href="/cambiarPass" className="links">
             <span>Cambiar datos</span>
           </Link>
