@@ -26,7 +26,6 @@ export default function History() {
 
         setHistorial(response.data);
       } catch (error) {
-        console.error(error);
         toast.error("No se pudo cargar el historial");
       }
     };
