@@ -81,6 +81,17 @@ export const PROCESADORES_POR_EQUIPO: Record<
     { id_procesador: 12, procesador: "i3 o equivalentes (1a - 4a generación)" },
     { id_procesador: 13, procesador: "Pentium Silver O Gold" },
     { id_procesador: 14, procesador: "Pentium Dual Core o anteriores" },
+    {
+      id_procesador: 15,
+      procesador: "Celeron (adquirido en 2018 hasta la fecha)",
+    },
+    { id_procesador: 16, procesador: "Celeron Dual Core o anteriores" },
+    {
+      id_procesador: 17,
+      procesador: "Core2 Duo, Quad Core, Pentium Dual Core o anteriores",
+    },
+    { id_procesador: 18, procesador: "Pentium Series J, G" },
+    { id_procesador: 19, procesador: "Celeron Serie J, G" },
   ],
   /*"PORTÁTILES WINDOWS"*/ 4: [
     {
@@ -109,6 +120,17 @@ export const PROCESADORES_POR_EQUIPO: Record<
     { id_procesador: 12, procesador: "i3 o equivalentes (1a - 4a generación)" },
     { id_procesador: 13, procesador: "Pentium Silver O Gold" },
     { id_procesador: 14, procesador: "Pentium Dual Core o anteriores" },
+    {
+      id_procesador: 15,
+      procesador: "Celeron (adquirido en 2018 hasta la fecha)",
+    },
+    { id_procesador: 16, procesador: "Celeron Dual Core o anteriores" },
+    {
+      id_procesador: 17,
+      procesador: "Core2 Duo, Quad Core, Pentium Dual Core o anteriores",
+    },
+    { id_procesador: 18, procesador: "Pentium Series J, G" },
+    { id_procesador: 19, procesador: "Celeron Serie J, G" },
   ],
   /*"PORTÁTILES CHROMEBOOK"*/ 5: [
     {
@@ -135,6 +157,19 @@ export const PROCESADORES_POR_EQUIPO: Record<
     },
     { id_procesador: 11, procesador: "i3 o equivalentes (5a - 8a generación)" },
     { id_procesador: 12, procesador: "i3 o equivalentes (1a - 4a generación)" },
+    { id_procesador: 13, procesador: "Pentium Silver O Gold" },
+    { id_procesador: 14, procesador: "Pentium Dual Core o anteriores" },
+    {
+      id_procesador: 15,
+      procesador: "Celeron (adquirido en 2018 hasta la fecha)",
+    },
+    { id_procesador: 16, procesador: "Celeron Dual Core o anteriores" },
+    {
+      id_procesador: 17,
+      procesador: "Core2 Duo, Quad Core, Pentium Dual Core o anteriores",
+    },
+    { id_procesador: 18, procesador: "Pentium Series J, G" },
+    { id_procesador: 19, procesador: "Celeron Serie J, G" },
   ],
   /*"PORTÁTILES MAC OS"*/ 6: [
     { id_procesador: 20, procesador: "Familia M2" },
@@ -174,6 +209,17 @@ export const PROCESADORES_POR_EQUIPO: Record<
     { id_procesador: 12, procesador: "i3 o equivalentes (1a - 4a generación)" },
     { id_procesador: 13, procesador: "Pentium Silver O Gold" },
     { id_procesador: 14, procesador: "Pentium Dual Core o anteriores" },
+    {
+      id_procesador: 15,
+      procesador: "Celeron (adquirido en 2018 hasta la fecha)",
+    },
+    { id_procesador: 16, procesador: "Celeron Dual Core o anteriores" },
+    {
+      id_procesador: 17,
+      procesador: "Core2 Duo, Quad Core, Pentium Dual Core o anteriores",
+    },
+    { id_procesador: 18, procesador: "Pentium Series J, G" },
+    { id_procesador: 19, procesador: "Celeron Serie J, G" },
   ],
   /*"TABLETA iPAD OS"*/ 8: [
     { id_procesador: 20, procesador: "Familia M2" },
