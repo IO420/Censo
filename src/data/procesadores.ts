@@ -6,6 +6,14 @@ export const PROCESADORES_POR_EQUIPO: Record<
 > = {
   /*"ESCRITORIO PC"*/ 1: [
     {
+      id_procesador: 29,
+      procesador: "i9 o equivalentes (12a generación en adelante)",
+    },
+    {
+      id_procesador: 30,
+      procesador: "i9 o equivalentes (8a - 11a generación)",
+    },
+    {
       id_procesador: 1,
       procesador: "i7 o equivalentes (13a generación en adelante)",
     },
@@ -56,6 +64,14 @@ export const PROCESADORES_POR_EQUIPO: Record<
   ],
   /*"ESCRITORIO LINUX"*/ 3: [
     {
+      id_procesador: 29,
+      procesador: "i9 o equivalentes (12a generación en adelante)",
+    },
+    {
+      id_procesador: 30,
+      procesador: "i9 o equivalentes (8a - 11a generación)",
+    },
+    {
       id_procesador: 1,
       procesador: "i7 o equivalentes (13a generación en adelante)",
     },
@@ -95,6 +111,14 @@ export const PROCESADORES_POR_EQUIPO: Record<
   ],
   /*"PORTÁTILES WINDOWS"*/ 4: [
     {
+      id_procesador: 29,
+      procesador: "i9 o equivalentes (12a generación en adelante)",
+    },
+    {
+      id_procesador: 30,
+      procesador: "i9 o equivalentes (8a - 11a generación)",
+    },
+    {
       id_procesador: 1,
       procesador: "i7 o equivalentes (13a generación en adelante)",
     },
@@ -133,6 +157,14 @@ export const PROCESADORES_POR_EQUIPO: Record<
     { id_procesador: 19, procesador: "Celeron Serie J, G" },
   ],
   /*"PORTÁTILES CHROMEBOOK"*/ 5: [
+    {
+      id_procesador: 29,
+      procesador: "i9 o equivalentes (12a generación en adelante)",
+    },
+    {
+      id_procesador: 30,
+      procesador: "i9 o equivalentes (8a - 11a generación)",
+    },
     {
       id_procesador: 1,
       procesador: "i7 o equivalentes (13a generación en adelante)",
@@ -183,6 +215,14 @@ export const PROCESADORES_POR_EQUIPO: Record<
     { id_procesador: 22, procesador: "Core2 Mac, Quad Core o anteriores" },
   ],
   /*"TABLETA ANDROID"*/ 7: [
+    {
+      id_procesador: 29,
+      procesador: "i9 o equivalentes (12a generación en adelante)",
+    },
+    {
+      id_procesador: 30,
+      procesador: "i9 o equivalentes (8a - 11a generación)",
+    },
     {
       id_procesador: 1,
       procesador: "i7 o equivalentes (13a generación en adelante)",
