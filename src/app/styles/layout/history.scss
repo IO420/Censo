@@ -76,3 +76,27 @@
   background: #fff;
   border-radius: 4px;
 }
+
+.total{
+  background-color: #fff;
+  justify-content: space-evenly;
+}
+
+.rowTotal{
+  box-shadow: 0 2px 8px #00000045;
+}
+
+.primer-lugar {
+  background-color: #bd8c01 !important; // Oro
+  font-weight: bold;
+}
+
+.segundo-lugar {
+  background-color: #cfcfcf !important; // Plata
+  font-weight: bold;
+}
+
+.tercer-lugar {
+  background-color: #ddb288 !important; // Bronce
+  font-weight: bold;
+}

@@ -45,6 +45,11 @@ function BarNavigation() {
           </Link>
         </li>
         <li className="subMenu" onClick={toggleMenu}>
+          <Link href="/ranking" className="links">
+            <span>Ranking</span>
+          </Link>
+        </li>
+        <li className="subMenu" onClick={toggleMenu}>
           <Link href="/cambiarPass" className="links">
             <span>Cambiar datos</span>
           </Link>
