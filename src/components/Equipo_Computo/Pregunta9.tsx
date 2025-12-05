@@ -3,9 +3,10 @@
 import { useState, useEffect } from "react";
 import Cookies from "js-cookie";
 import axios from "axios";
-import "./pregunta9.css";
 import Pregunta10 from "./pregunta10";
 import ToggleButton from "../Toggle/ToggleButton";
+
+import "./pregunta9.css";
 
 type AntiguedadItem = {
   antiguedad: string | null;
@@ -23,15 +24,15 @@ export default function Pregunta9() {
   const [datos, setDatos] = useState([
     {
       nombre: "Computadoras de Escritorio",
-      valores: ["0.00", "0.00", "0.00", "0.00", "0.00"],
+      valores: ["0.00", "0.00", "0.00", "0.00"],
     },
     {
       nombre: "Computadoras Portátiles",
-      valores: ["0.00", "0.00", "0.00", "0.00", "0.00"],
+      valores: ["0.00", "0.00", "0.00", "0.00"],
     },
     {
       nombre: "Alto Rendimiento",
-      valores: ["0.00", "0.00", "0.00", "0.00", "0.00"],
+      valores: ["0.00", "0.00", "0.00", "0.00"],
     },
   ]);
 
@@ -44,7 +45,6 @@ export default function Pregunta9() {
     let entre4_6 = 0;
 
     let mayores6 = 0;
-    let notfound = 0;
 
     for (const item of items) {
       const total = Number(item.total) || 0;
@@ -64,15 +64,15 @@ export default function Pregunta9() {
           break;
         // Cualquier otro valor (aunque no debería haber) lo meteríamos en mayores6
         default:
-          notfound += total;
+          mayores6 += total;
           break;
       }
     }
 
-    const totalEquipo = menores2 + mayores6 + entre2_3 + entre4_6 + notfound;
+    const totalEquipo = menores2 + mayores6 + entre2_3 + entre4_6 ;
 
     if (totalEquipo === 0) {
-      return ["0.00", "0.00", "0.00", "0.00", "0.00"];
+      return ["0.00", "0.00", "0.00", "0.00"];
     }
 
     const pct = (valor: number) => ((valor / totalEquipo) * 100).toFixed(2);
@@ -82,7 +82,6 @@ export default function Pregunta9() {
       pct(entre2_3),
       pct(entre4_6),
       pct(mayores6),
-      pct(notfound),
     ];
   };
 
@@ -172,7 +171,6 @@ export default function Pregunta9() {
               <th className="rosa-fuerte">Entre 2 y 3 años</th>
               <th className="rosa-fuerte">Entre 4 y 5 años</th>
               <th className="rosa-fuerte">Mayor a 6 años</th>
-              <th className="rosa-fuerte">No registrados</th>
               <th className="azul-marino">Total</th>
             </tr>
           </thead>

@@ -62,7 +62,7 @@ export default function Pregunta10() {
   return (
     <>
       <div className="pregunta-cuadro">
-        Equipos de cómputo que tienen garantía de proveedoro.
+        Equipos de cómputo que tienen garantía de proveedor.
         <ToggleButton
           onChange={(estado) => {
             cargarDatos(estado);

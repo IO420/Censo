@@ -127,7 +127,6 @@ export default function Page() {
   const [proyectos, setProyectos] = useState<Proyecto[]>([]);
 
   const mostrarCamposComputadora = Number(formData.id_tipo_equipo) !== 9;
-  const esTablet = [7, 8].includes(Number(formData.id_tipo_equipo));
   const api_url = process.env.NEXT_PUBLIC_API_URL;
 
   useEffect(() => {
@@ -539,7 +538,6 @@ export default function Page() {
                     )}
                   </select>
                 </div>
-                {!esTablet && (
                   <div className="formGroup">
                     <label>Sistema operativo</label>
                     <select
@@ -567,7 +565,6 @@ export default function Page() {
                       ))}
                     </select>
                   </div>
-                )}
               </>
             )}
 

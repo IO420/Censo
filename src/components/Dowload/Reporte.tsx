@@ -36,7 +36,6 @@ export default function DownloadReporteXLSX() {
 
   return (
     <button className={styles.downloadBtn} onClick={handleDownload}>
-      <span className={styles.icon}></span>
       Descargar XLSX
     </button>
   );

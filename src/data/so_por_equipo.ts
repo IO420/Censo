@@ -19,7 +19,7 @@ export const SO_POR_EQUIPO: Record<
     {
       id_sistema_operativo: 7,
       sistema_operativo:
-        "Mac OS X (Mojave, Catalina, 11 - Big Sur, 12 - Monterrey)",
+        "Mac OS X (Mojave, Catalina, 11 - Big Sur, 12 - Monterey)",
     },
     {
       id_sistema_operativo: 8,
@@ -60,7 +60,7 @@ export const SO_POR_EQUIPO: Record<
     {
       id_sistema_operativo: 7,
       sistema_operativo:
-        "Mac OS X (Mojave, Catalina, 11 - Big Sur, 12 - Monterrey)",
+        "Mac OS X (Mojave, Catalina, 11 - Big Sur, 12 - Monterey)",
     },
     {
       id_sistema_operativo: 8,
@@ -70,6 +70,18 @@ export const SO_POR_EQUIPO: Record<
       id_sistema_operativo: 9,
       sistema_operativo:
         "Mac OS X (Snow Leopard, Lion, Mountain Lion, Mavericks)",
+    },
+  ],
+  /*"TABLETA ANDROID"*/ 7: [
+    {
+      id_sistema_operativo: 18,
+      sistema_operativo: "ANDROID",
+    },
+  ],
+  /*"TABLETA iPAD OS"*/ 8: [
+    {
+      id_sistema_operativo: 29,
+      sistema_operativo: "IOS",
     },
   ],
   /*SERVIDOR*/ 10: [

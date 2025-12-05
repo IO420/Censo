@@ -36,6 +36,7 @@ export default function Editar() {
     id_laboratorio: 0,
     id_proyecto: 0,
     fechaMovimiento: "",
+    user: "",
   });
 
   interface TipoUso {
@@ -201,6 +202,9 @@ export default function Editar() {
       proyecto: {
         id_proyecto?: number;
       };
+      user: {
+        nombre?: string;
+      };
     }
 
     const fetchEquipo = async () => {
@@ -254,6 +258,7 @@ export default function Editar() {
           id_proyecto: equipo.proyecto?.id_proyecto || 0,
           fechaMovimiento: equipo.fechaMovimiento || "",
           responsable,
+          user: equipo.user?.nombre || "",
         });
 
         setAdscripcionLabel(equipo.adscripcion?.adscripcion);
@@ -385,12 +390,12 @@ export default function Editar() {
       }
     }
 
-    if ((formData.lugar).length > 200) {
+    if (formData.lugar.length > 200) {
       toast.error("Inventario no encontrado");
       return;
     }
 
-    if ((formData.observaciones).length > 200) {
+    if (formData.observaciones.length > 200) {
       toast.error("Inventario no encontrado");
       return;
     }
@@ -519,6 +524,9 @@ export default function Editar() {
   return (
     <div className="agregarEquipoContainer">
       <div className="innerContainer">
+        <h2 className="user">
+          <span>Censado por {formData.user}</span>
+        </h2>
         <h2 className="information">
           <span>
             {tiposEquipo.find(

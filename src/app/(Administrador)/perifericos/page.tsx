@@ -40,7 +40,6 @@ export default function Page() {
         return (
           <>
             <Pregunta7 />
-            <DownloadReporteXLSX/>
           </>
         );
       default:
@@ -68,6 +67,7 @@ export default function Page() {
                 {label}
               </button>
             ))}
+                        <DownloadReporteXLSX/>
           </div>
           <div className={`data-table_reporte`}>{renderPregunta()}</div>
         </div>

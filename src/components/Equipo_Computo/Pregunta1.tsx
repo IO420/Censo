@@ -7,8 +7,9 @@ import style from "./pregunta1_1.module.scss";
 import ToggleButton from "../Toggle/ToggleButton";
 
 type RawEntry = {
-  uso: string;
-  categoria: string;
+  tipo_equipo: string;
+  tipo_uso: string;
+  sistema_operativo: string;
   total: string;
 };
 
@@ -20,14 +21,21 @@ const USO_INDEX: Record<string, number> = {
   ADMINISTRATIVO: 4,
 };
 
-const CATEGORIA_MAP: Record<string, { tabla: number; so: string }> = {
-  "ESCRITORIO PC": { tabla: 0, so: "Windows" },
-  "ESCRITORIO MAC OS": { tabla: 0, so: "Mac OS" },
-  "ESCRITORIO LINUX": { tabla: 0, so: "Linux" },
-  "PORTÁTILES WINDOWS": { tabla: 2, so: "Windows" },
-  "PORTÁTILES MAC OS": { tabla: 2, so: "Mac OS" },
-  "TABLETA iPAD OS": { tabla: 1, so: "Mac OS" },
-  SERVIDOR: { tabla: 3, so: "Linux" },
+const CATEGORIA_MAP: Record<string, { tabla: number }> = {
+  "ESCRITORIO PC": { tabla: 0 },
+  "ESCRITORIO MAC OS": { tabla: 0 },
+  "ESCRITORIO MAC OS ": { tabla: 0 }, // tiene espacio al final
+
+  "ESCRITORIO LINUX": { tabla: 0 },
+
+  "PORTÁTILES WINDOWS": { tabla: 2 },
+  "PORTÁTILES MAC OS": { tabla: 2 },
+  "PORTÁTILES LINUX": { tabla: 2 },
+
+  "TABLETA IPAD OS": { tabla: 1 },
+  "TABLETA ANDROID": { tabla: 1 },
+
+  SERVIDOR: { tabla: 3 },
 };
 
 const TITULOS_TABLAS = [
@@ -37,14 +45,37 @@ const TITULOS_TABLAS = [
   "Alto rendimiento",
 ];
 
-const SISTEMAS_OPERATIVOS = ["Windows", "Linux", "Mac OS"];
+const SISTEMAS_POR_TABLA: Record<number, readonly string[]> = {
+  0: ["Windows", "Linux", "Mac OS"],
+  1: ["Android", "iPad OS"],
+  2: ["Windows", "Linux", "Mac OS"],
+  3: ["Servidor"],
+};
+
+function normalizarSO(soRaw: string): string {
+  const so = soRaw.trim().toUpperCase();
+
+  if (so.includes("WINDOWS")) return "Windows";
+  if (so.includes("LINUX")) return "Linux";
+  if (so.includes("MAC")) return "Mac OS";
+  if (so.includes("CHROME")) return "Chrome OS";
+  if (so.includes("IOS") || so.includes("IPAD")) return "iPad OS";
+
+  // Servidores
+  if (so.includes("SERVER") || so.includes("UNIX")) return "Servidor";
+
+  return "Otro";
+}
 
 export default function Pregunta1() {
-  const [tablas, setTablas] = useState<number[][][]>(
-    Array.from({ length: 4 }, () =>
-      Array.from({ length: 3 }, () => Array(5).fill(0))
-    )
-  );
+  const crearTablas = () =>
+    Array.from({ length: 4 }, (_, tablaIndex) =>
+      Array.from({ length: SISTEMAS_POR_TABLA[tablaIndex].length }, () =>
+        Array(5).fill(0)
+      )
+    );
+
+  const [tablas, setTablas] = useState<number[][][]>(crearTablas());
 
   const [loading, setLoading] = useState(true);
 
@@ -70,19 +101,30 @@ export default function Pregunta1() {
         );
 
         for (const item of res.data) {
-          const categoria = item.categoria.trim();
+          const categoria = item.tipo_equipo.trim().toUpperCase();
           const mapping = CATEGORIA_MAP[categoria];
           if (!mapping) continue;
 
-          const { tabla, so } = mapping;
-          const soIndex = SISTEMAS_OPERATIVOS.indexOf(so);
-          if (soIndex === -1) continue;
+          const { tabla } = mapping;
 
-          const usoIndex = USO_INDEX[item.uso];
+          let soIndex = -1;
+
+          // 🟦 Caso especial: SERVIDOR → siempre a la fila "Servidor"
+          if (tabla === 3) {
+            soIndex = 0; // único SO disponible en SISTEMAS_POR_TABLA[3]
+          } else {
+            const soNormalizado = normalizarSO(item.sistema_operativo);
+            soIndex = SISTEMAS_POR_TABLA[tabla].indexOf(soNormalizado);
+            if (soIndex === -1) continue;
+          }
+
+          const usoIndex = USO_INDEX[item.tipo_uso.toUpperCase()];
           if (usoIndex === undefined) continue;
 
           const total = parseInt(item.total) || 0;
-          nuevaTablas[tabla][soIndex][usoIndex] = total;
+
+          // 🔥 Corrección importante → SUMAR, no reemplazar
+          nuevaTablas[tabla][soIndex][usoIndex] += total;
         }
 
         setTablas(nuevaTablas);
@@ -125,7 +167,7 @@ export default function Pregunta1() {
           </thead>
 
           <tbody>
-            {SISTEMAS_OPERATIVOS.map((so, soIndex) => {
+            {SISTEMAS_POR_TABLA[tablaIndex].map((so, soIndex) => {
               const valores = datosSO[soIndex];
               const totalFila = valores.reduce((a, b) => a + b, 0);
 
@@ -183,11 +225,8 @@ export default function Pregunta1() {
 
       <div className={style["contenedor-tablas"]}>
         {renderTabla(0)}
-        {renderTabla(1)}
-      </div>
-
-      <div className={style["contenedor-tablas"]}>
         {renderTabla(2)}
+        {renderTabla(1)}
         {renderTabla(3)}
       </div>
     </div>
