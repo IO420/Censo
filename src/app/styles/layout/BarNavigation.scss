@@ -1,12 +1,13 @@
 .barNavigation {
   text-align: center;
   justify-content: end;
+  align-items: center;
   background-color: #ffffff;
   display: flex;
   width: 100%;
   top: 0;
-  height: 45px;
-  max-height: 40px;
+  height: 100%;
+  max-height: 100%;
 }
 
 .barNavigation ul {
@@ -31,9 +32,7 @@
   gap: 4px;
   cursor: pointer;
   padding: 10px;
-  margin-right: 10px;
   z-index: 10;
-  background-color: #fff;
   border-radius: 4px;
   max-width: 45px;
 }
