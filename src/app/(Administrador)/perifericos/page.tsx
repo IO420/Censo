@@ -67,7 +67,7 @@ export default function Page() {
                 {label}
               </button>
             ))}
-                        <DownloadReporteXLSX/>
+            <DownloadReporteXLSX />
           </div>
           <div className={`data-table_reporte`}>{renderPregunta()}</div>
         </div>

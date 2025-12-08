@@ -80,7 +80,7 @@ export const SO_POR_EQUIPO: Record<
   ],
   /*"TABLETA iPAD OS"*/ 8: [
     {
-      id_sistema_operativo: 29,
+      id_sistema_operativo: 19,
       sistema_operativo: "IOS",
     },
   ],
