@@ -151,6 +151,15 @@
   }
 }
 
+.loadingBlur {
+  filter: blur(4px);
+  opacity: 0.5;
+  pointer-events: none;
+  transition: 0.3s ease;
+  height: 100%;
+  width: 100%;
+}
+
 @media (max-width: 700px) {
   .scanView_P1 .tabs_P1 {
     width: 160px;
