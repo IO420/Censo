@@ -110,6 +110,7 @@
   }
 
   .data-row_P1 {
+    text-align: end;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -126,6 +127,7 @@
     flex: 1;
     font-size: 15px;
     color: #333;
+    padding-right: 1rem;
   }
 
   .count-box_P1 {
