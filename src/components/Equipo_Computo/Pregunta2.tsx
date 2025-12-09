@@ -43,7 +43,7 @@ const PLATFORM_OS_LIST: Record<PlatformKey, string[]> = {
   ],
 
   "apple-desktop": [
-    "MAC OS (SEQUOIA)",
+    "MAC OS(15 - Sequoia)",
     "Mac OS (13 - Ventura, 14 - Sonoma)",
     "Mac OS X (Mojave, Catalina, 11 - Big Sur, 12 - Monterrey)",
     "Mac OS X (Snow Leopard, Lion, Mountain Lion, Mavericks)",
@@ -205,7 +205,7 @@ export default function Pregunta2() {
                 <div className={styles["os-name_P1"]}>{item.os}</div>
                 <div
                   className={`${styles["count-box_P1"]} ${
-                    loading ? styles.skeleton : ""
+                    loading ? "skeleton" : ""
                   }`}
                 >
                   {loading ? " " : item.count}

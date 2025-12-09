@@ -61,6 +61,7 @@ export const PROCESADORES_POR_EQUIPO: Record<
     { id_procesador: 8, procesador: "i5 o equivalentes (1a - 4a generación)" },
     { id_procesador: 12, procesador: "i3 o equivalentes (1a - 4a generación)" },
     { id_procesador: 22, procesador: "Core2 Mac, Quad Core o anteriores" },
+    { id_procesador: 22, procesador: "MAC OS(15 - Sequoia)" },
   ],
   /*"ESCRITORIO LINUX"*/ 3: [
     {

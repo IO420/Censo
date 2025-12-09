@@ -24,7 +24,7 @@ const USO_INDEX: Record<string, number> = {
 const CATEGORIA_MAP: Record<string, { tabla: number }> = {
   "ESCRITORIO PC": { tabla: 0 },
   "ESCRITORIO MAC OS": { tabla: 0 },
-  "ESCRITORIO MAC OS ": { tabla: 0 }, // tiene espacio al final
+  "ESCRITORIO MAC OS ": { tabla: 0 },
 
   "ESCRITORIO LINUX": { tabla: 0 },
 
@@ -61,7 +61,6 @@ function normalizarSO(soRaw: string): string {
   if (so.includes("CHROME")) return "Chrome OS";
   if (so.includes("IOS") || so.includes("IPAD")) return "iPad OS";
 
-  // Servidores
   if (so.includes("SERVER") || so.includes("UNIX")) return "Servidor";
 
   return "Otro";
@@ -80,6 +79,7 @@ export default function Pregunta1() {
   const [loading, setLoading] = useState(true);
 
   const cargarDatos = async (baja: boolean) => {
+    setLoading(true);
     const token = Cookies.get("token");
     if (!token) {
       console.error("Token no encontrado");
@@ -109,9 +109,8 @@ export default function Pregunta1() {
 
           let soIndex = -1;
 
-          // 🟦 Caso especial: SERVIDOR → siempre a la fila "Servidor"
           if (tabla === 3) {
-            soIndex = 0; // único SO disponible en SISTEMAS_POR_TABLA[3]
+            soIndex = 0;
           } else {
             const soNormalizado = normalizarSO(item.sistema_operativo);
             soIndex = SISTEMAS_POR_TABLA[tabla].indexOf(soNormalizado);
@@ -123,7 +122,6 @@ export default function Pregunta1() {
 
           const total = parseInt(item.total) || 0;
 
-          // 🔥 Corrección importante → SUMAR, no reemplazar
           nuevaTablas[tabla][soIndex][usoIndex] += total;
         }
 
@@ -141,7 +139,7 @@ export default function Pregunta1() {
     const datosSO = tablas[tablaIndex];
 
     const totalesColumnas = Array(5).fill(0);
-    for (let soIndex = 0; soIndex < 3; soIndex++) {
+    for (let soIndex = 0; soIndex < datosSO.length; soIndex++) {
       for (let col = 0; col < 5; col++) {
         totalesColumnas[col] += datosSO[soIndex][col];
       }
@@ -176,12 +174,24 @@ export default function Pregunta1() {
                   <td>{so}</td>
                   {valores.map((valor, colIndex) => (
                     <td key={colIndex}>
-                      <div className={style["input-contenedor"]}>
-                        <input type="number" value={valor} readOnly />
+                      <div
+                        className={`${style["input-contenedor"]} ${
+                          loading ? "skeleton" : ""
+                        }`}
+                      >
+                        {!loading ? (
+                          <input type="number" value={valor} readOnly />
+                        ) : (
+                          " "
+                        )}
                       </div>
                     </td>
                   ))}
-                  <td className={style["total-celda"]}>{totalFila}</td>
+                  <td className={style["total-celda"]}>
+                    <div className={loading ? "skeleton" : ""}>
+                      {!loading && totalFila}
+                    </div>
+                  </td>
                 </tr>
               );
             })}
@@ -189,24 +199,27 @@ export default function Pregunta1() {
             <tr className={style["fila-total"]}>
               <td>Total</td>
               {totalesColumnas.map((t, i) => (
-                <td key={i}>{t}</td>
+                <td key={i}>
+                  <div
+                    className={`${style["input-contenedor"]} ${
+                      loading ? "skeleton" : ""
+                    }`}
+                  >
+                    {!loading && t}
+                  </div>
+                </td>
               ))}
-              <td className={style["total-celda"]}>{totalGeneral}</td>
+              <td className={style["total-celda"]}>
+                <div className={loading ? "skeleton" : ""}>
+                  {!loading && totalGeneral}
+                </div>
+              </td>
             </tr>
           </tbody>
         </table>
       </div>
     );
   };
-
-  if (loading) {
-    return (
-      <div className={style["contenedor-pregunta"]}>
-        <div className={style["contenedor-censo"]}>Censo de equipos</div>
-        <div className={style["pregunta-cuadro"]}>Cargando datos...</div>
-      </div>
-    );
-  }
 
   return (
     <div className={style["contenedor-pregunta"]}>
