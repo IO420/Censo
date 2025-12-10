@@ -52,6 +52,8 @@ export const PROCESADORES_POR_EQUIPO: Record<
     { id_procesador: 19, procesador: "Celeron Serie J, G" },
   ],
   /*"ESCRITORIO MAC OS"*/ 2: [
+    { id_procesador: 32, procesador: "Familia M4" },
+    { id_procesador: 31, procesador: "Familia M3" },
     { id_procesador: 20, procesador: "Familia M2" },
     { id_procesador: 21, procesador: "Familia M1" },
     { id_procesador: 2, procesador: "i7 o equivalentes (9a - 12a generación)" },
@@ -61,7 +63,6 @@ export const PROCESADORES_POR_EQUIPO: Record<
     { id_procesador: 8, procesador: "i5 o equivalentes (1a - 4a generación)" },
     { id_procesador: 12, procesador: "i3 o equivalentes (1a - 4a generación)" },
     { id_procesador: 22, procesador: "Core2 Mac, Quad Core o anteriores" },
-    { id_procesador: 22, procesador: "MAC OS(15 - Sequoia)" },
   ],
   /*"ESCRITORIO LINUX"*/ 3: [
     {
@@ -205,6 +206,8 @@ export const PROCESADORES_POR_EQUIPO: Record<
     { id_procesador: 19, procesador: "Celeron Serie J, G" },
   ],
   /*"PORTÁTILES MAC OS"*/ 6: [
+    { id_procesador: 32, procesador: "Familia M4" },
+    { id_procesador: 31, procesador: "Familia M3" },
     { id_procesador: 20, procesador: "Familia M2" },
     { id_procesador: 21, procesador: "Familia M1" },
     { id_procesador: 2, procesador: "i7 o equivalentes (9a - 12a generación)" },

@@ -6,7 +6,7 @@
   background-color: #f4f4f4;
 }
 .scanView_P1 {
-  padding: 20px;
+  padding: 1rem;
   width: 100%;
 }
 .contenedor-censo_p1 {
@@ -35,7 +35,7 @@
 }
 
 .scanView_P3 {
-  padding: 20px;
+  padding: 1rem;
   width: 100%;
   background-color: white;
   border-radius: 10px;
@@ -44,7 +44,6 @@
 .scanView_P1 {
   background-color: #fff;
   border-radius: 10px;
-  padding: 20px;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -150,7 +149,11 @@
     }
   }
 }
-
+.invalidRow {
+  background-color: rgba(223, 53, 53, 0.08) !important;
+  color: #b30000;
+  font-weight: 600;
+}
 @media (max-width: 700px) {
   .scanView_P1 .tabs_P1 {
     width: 160px;

@@ -13,6 +13,10 @@ export const SO_POR_EQUIPO: Record<
   ],
   /*"ESCRITORIO MAC OS"*/ 2: [
     {
+      id_sistema_operativo: 13,
+      sistema_operativo: "MAC OS (SEQUOIA)",
+    },
+    {
       id_sistema_operativo: 6,
       sistema_operativo: "Mac OS (13 - Ventura, 14 - Sonoma)",
     },
@@ -91,7 +95,7 @@ export const SO_POR_EQUIPO: Record<
         "Linux (CentOS, Fedora, Ubuntu, Red Hat Enterprise, entre otros)",
     },
     {
-      id_sistema_operativo: 13,
+      id_sistema_operativo: 11,
       sistema_operativo: "Unix (AIX, MAC OS Server, Solaris, entre otros)",
     },
     { id_sistema_operativo: 14, sistema_operativo: "Windows Server 2022/2023" },

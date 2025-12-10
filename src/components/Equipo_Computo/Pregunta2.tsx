@@ -43,7 +43,7 @@ const PLATFORM_OS_LIST: Record<PlatformKey, string[]> = {
   ],
 
   "apple-desktop": [
-    "MAC OS(15 - Sequoia)",
+    "MAC OS (SEQUOIA)",
     "Mac OS (13 - Ventura, 14 - Sonoma)",
     "Mac OS X (Mojave, Catalina, 11 - Big Sur, 12 - Monterrey)",
     "Mac OS X (Snow Leopard, Lion, Mountain Lion, Mavericks)",
@@ -75,31 +75,49 @@ const PLATFORM_OS_LIST: Record<PlatformKey, string[]> = {
   ],
 };
 
+// reutilizable para normalizar comparaciones
+function cleanName(str: string) {
+  return (
+    str
+      .normalize?.("NFKD")
+      .replace?.(/\u00A0/g, " ")
+      .replace(/\s+/g, " ")
+      .trim?.() ?? str
+  );
+}
+
 function transformPlatform(
   raw: RawOsEntry[],
   platform: PlatformKey
 ): OsEntry[] {
   const fixedList = PLATFORM_OS_LIST[platform];
 
-  const clean = (str: string) =>
-    str
-      .normalize?.("NFKD")
-      .replace?.(/\u00A0/g, " ")
-      .trim?.() ?? str;
-
+  // mapa limpio de los datos que llegan
   const mapRaw: Record<string, number> = {};
   raw.forEach((item) => {
-    const name = clean(item.sistema_operativo);
-    mapRaw[name] = Number(item.total);
+    const name = cleanName(item.sistema_operativo);
+    mapRaw[name] = (mapRaw[name] || 0) + Number(item.total || 0);
   });
 
+  // 1) primero los fijos, con su conteo (0 si no vienen)
   const rows: OsEntry[] = fixedList.map((os) => ({
     os,
-    count: mapRaw[clean(os)] ?? 0,
+    count: mapRaw[cleanName(os)] ?? 0,
   }));
 
-  const total = rows.reduce((a, r) => a + r.count, 0);
+  // 2) luego agregamos cualquier SO extra que vino en los datos y no esté en la lista fija
+  const fixedCleanSet = new Set(fixedList.map((s) => cleanName(s)));
+  const extras = Object.keys(mapRaw)
+    .filter((rawName) => !fixedCleanSet.has(cleanName(rawName)))
+    // opcional: mantener orden natural o por nombre
+    .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }))
+    .map((name) => ({ os: name, count: mapRaw[name] }));
 
+  // append extras after fixed ones
+  rows.push(...extras);
+
+  // total (incluye extras)
+  const total = rows.reduce((a, r) => a + r.count, 0);
   rows.push({ os: "Total", count: total, isTotal: true });
 
   return rows;
@@ -159,6 +177,15 @@ export default function Pregunta2() {
     ? data[activeTab]
     : PLATFORM_OS_LIST[activeTab].map((os) => ({ os, count: 0 }));
 
+  const isOsInvalid = (os: string, tab: PlatformKey) => {
+    if (os === "Total") return false;
+    const fixedList = PLATFORM_OS_LIST[tab];
+    // comparamos con cleaned strings
+    return !fixedList.some(
+      (s) => cleanName(s).toLowerCase() === cleanName(os).toLowerCase()
+    );
+  };
+
   return (
     <div className={styles.container_P1}>
       <div className={styles["contenedor-censo_p1"]}>
@@ -175,7 +202,6 @@ export default function Pregunta2() {
       </div>
       <div className={styles.scanView_P1}>
         <div className={styles["main-content_P1"]}>
-          {/* Tabs */}
           <div className={styles.tabs_P1}>
             {Object.entries(PLATFORM_LABELS).map(([key, label]) => (
               <button
@@ -198,9 +224,11 @@ export default function Pregunta2() {
             {rowsToRender.map((item, index) => (
               <div
                 key={index}
-                className={`${styles["data-row_P1"]} ${
-                  item.isTotal ? styles["total-row_P1"] : ""
-                }`}
+                className={`
+    ${styles["data-row_P1"]}
+    ${item.isTotal ? styles["total-row_P1"] : ""}
+    ${isOsInvalid(item.os, activeTab) ? styles.invalidRow : ""}
+  `}
               >
                 <div className={styles["os-name_P1"]}>{item.os}</div>
                 <div

@@ -373,6 +373,18 @@ export default function Page() {
       return;
     }
 
+    const inventario = formData.inventario;
+
+    if (/^0/.test(inventario)) {
+      toast.error("El inventario no puede iniciar con 0");
+      return;
+    }
+
+    if (!/^[0-9E]+$/.test(inventario)) {
+      toast.error("El inventario solo puede contener números y la letra E");
+      return;
+    }
+
     try {
       const token = Cookies.get("token");
       const headers = { Authorization: `Bearer ${token}` };
@@ -538,33 +550,30 @@ export default function Page() {
                     )}
                   </select>
                 </div>
-                  <div className="formGroup">
-                    <label>Sistema operativo</label>
-                    <select
-                      disabled={!formData.id_tipo_equipo}
-                      value={formData.id_sistema_operativo}
-                      onChange={(e) =>
-                        handleInputChange(
-                          "id_sistema_operativo",
-                          e.target.value
-                        )
-                      }
-                    >
-                      <option value="">
-                        {formData.id_tipo_equipo
-                          ? "Selecciona sistema operativo"
-                          : "Selecciona primero el tipo de equipo"}
+                <div className="formGroup">
+                  <label>Sistema operativo</label>
+                  <select
+                    disabled={!formData.id_tipo_equipo}
+                    value={formData.id_sistema_operativo}
+                    onChange={(e) =>
+                      handleInputChange("id_sistema_operativo", e.target.value)
+                    }
+                  >
+                    <option value="">
+                      {formData.id_tipo_equipo
+                        ? "Selecciona sistema operativo"
+                        : "Selecciona primero el tipo de equipo"}
+                    </option>
+                    {SO_POR_EQUIPO[formData.id_tipo_equipo]?.map((so) => (
+                      <option
+                        key={so.id_sistema_operativo}
+                        value={so.id_sistema_operativo}
+                      >
+                        {so.sistema_operativo}
                       </option>
-                      {SO_POR_EQUIPO[formData.id_tipo_equipo]?.map((so) => (
-                        <option
-                          key={so.id_sistema_operativo}
-                          value={so.id_sistema_operativo}
-                        >
-                          {so.sistema_operativo}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                    ))}
+                  </select>
+                </div>
               </>
             )}
 
