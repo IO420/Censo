@@ -50,16 +50,16 @@ export default function Pregunta9() {
       const total = Number(item.total) || 0;
 
       switch (item.antiguedad) {
-        case "MENORES DE 2":
+        case "Menor a 2 años":
           menores2 += total;
           break;
-        case "ENTRE 2 Y 3":
+        case "Entre 2 y 3 años":
           entre2_3 += total;
           break;
-        case "ENTRE 4 Y 5":
+        case "Entre 4 y 5 años":
           entre4_6 += total;
           break;
-        case "ENTRE 6 Y MAYORES":
+        case "Mayor a 6 años":
           mayores6 += total;
           break;
         // Cualquier otro valor (aunque no debería haber) lo meteríamos en mayores6

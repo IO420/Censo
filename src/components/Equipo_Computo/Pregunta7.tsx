@@ -40,19 +40,19 @@ export default function Pregunta7() {
       const antig = item.antiguedad?.toLowerCase().trim();
 
       switch (antig) {
-        case "menor a 2 años":
+        case "Menor a 2 años":
           menor2 += total;
           break;
 
-        case "entre 2 y 3 años":
+        case "Entre 2 y 3 años":
           entre2_3 += total;
           break;
 
-        case "entre 4 y 5 años":
+        case "Entre 4 y 5 años":
           entre4_5 += total;
           break;
 
-        case "mayor a 6 años":
+        case "Mayor a 6 años":
           mayor6 += total;
           break;
       }
