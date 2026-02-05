@@ -16,7 +16,8 @@ export default function Page() {
 
   const api_url = process.env.NEXT_PUBLIC_API_URL;
 
-  const buscarEquipo = async () => {
+  const buscarEquipo = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     if (!search) return toast.error("Ingresa un número de inventario");
     const token = Cookies.get("token");
     const headers = { Authorization: `Bearer ${token}` };
@@ -96,17 +97,17 @@ export default function Page() {
           {isScanning ? "Cancelar" : "Escanear"}
         </button>
 
-        <div className="searchBox">
+        <form className="searchBox" onSubmit={buscarEquipo}>
           <input
             type="text"
             placeholder="Buscar por inventario..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <button onClick={buscarEquipo} className="searchButton">
+          <button className="searchButton" type="submit">
             <Image src="/search.png" alt="Buscar" width={50} height={50} />
           </button>
-        </div>
+        </form>
       </main>
     </div>
   );
