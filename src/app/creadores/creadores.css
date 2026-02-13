@@ -1,19 +1,19 @@
 .mainContainer {
-  height: 100%;
-  width: 100%;
-  display: grid;
-  position: relative;
-  place-items: center;
+    height: 100%;
+    width: 100%;
+    display: grid;
+    position: relative;
+    place-items: center;
 }
 
 .container {
-  display: flex;
-  flex-direction: column;
-  gap: 4rem;
-  align-items: end;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
+    display: flex;
+    gap: 6rem;
+    align-items: end;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap;
 }
 
 .imageWrapper {
@@ -69,7 +69,7 @@
 
 .card:hover .title {
     transform: translateY(-5px);
-      color: #163172;
+    color: #163172;
 }
 
 @keyframes fadeIn {
