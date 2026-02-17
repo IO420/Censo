@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import "../styles/layout/login.scss";
-import "../styles/base/globales.scss";
 import Image from "next/image";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { jwtDecode } from "jwt-decode";
+import "../styles/layout/login.scss";
+import "../styles/base/globales.scss";
 
 export default function Login() {
   const [nombre, setNombre] = useState("");
