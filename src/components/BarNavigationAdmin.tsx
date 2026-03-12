@@ -49,6 +49,11 @@ function BarNavigation() {
             <span>Perifericos</span>
           </Link>
         </li>
+        <li className="subMenu" onClick={toggleMenu}>
+          <Link href="/reportesGraficas" className="links">
+            <span>Reportes y Graficas</span>
+          </Link>
+        </li>
         <li className="subMenu">
           <button className="logout-button" onClick={cerrarSesion}>
             Cerrar sesión
