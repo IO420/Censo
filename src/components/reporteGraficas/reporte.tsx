@@ -30,6 +30,10 @@ type ProcesadorOption = {
     procesador: string
 }
 
+type AntiguedadOption = {
+    antiguedad: string
+}
+
 export default function Reporte() {
 
     const [adscripciones, setAdscripciones] = useState<AdscripcionOption[]>([])
@@ -44,9 +48,12 @@ export default function Reporte() {
     const [usos, setUsos] = useState<UsoOption[]>([])
     const [usoSeleccionado, setUsoSeleccionado] = useState<UsoOption[]>([])
 
+    const [antiguedad, setAntiguedad] = useState<AntiguedadOption[]>([{ antiguedad: "Menor a 2 años" }, { antiguedad: "Entre 2 y 3 años" }, { antiguedad: "Entre 4 y 5 años" }, { antiguedad: "Mayor a 6 años" }])
+    const [antiguedadSeleccionada, setAntiguedadSeleccionada] = useState<AntiguedadOption[]>([])
 
     const [antiguedadActiva, setAntiguedadActiva] = useState(false)
 
+    const [filtros, setFiltros] = useState<any>(null)
     useEffect(() => {
 
         const cargarDatos = async () => {
@@ -55,12 +62,12 @@ export default function Reporte() {
                 adscripcionRes,
                 procesadorRes,
                 usoRes,
-                soRes
+                soRes,
             ] = await Promise.all([
                 axios.get("http://localhost:3001/equipos/adscripciones"),
                 axios.get("http://localhost:3001/equipos/procesador-tipo-equipos"),
                 axios.get("http://localhost:3001/equipos/usos"),
-                axios.get("http://localhost:3001/equipos/sistemas-operativos")
+                axios.get("http://localhost:3001/equipos/sistemas-operativos"),
             ])
 
             setAdscripciones(adscripcionRes.data)
@@ -96,11 +103,15 @@ export default function Reporte() {
 
     const generarReporte = () => {
 
-        console.log("Adscripciones:", adscripcionesSeleccionadas)
-        console.log("Procesadores:", procesadorSeleccionado)
-        console.log("Sistemas Operativos:", soSeleccionado)
-        console.log("Usos:", usoSeleccionado)
-        console.log("Antigüedad activa:", antiguedadActiva)
+        const filtros = {
+            adscripciones: adscripcionesSeleccionadas.map(a => String(a.id_adscripcion)),
+            procesadores: procesadorSeleccionado.map(p => String(p.id_procesador)),
+            sistemas: soSeleccionado.map(s => String(s.id_sistema_operativo)),
+            usos: usoSeleccionado.map(u => String(u.id_uso)),
+            antiguedad: antiguedadSeleccionada.map(u => String(u.antiguedad))
+        }
+
+        setFiltros(filtros)
 
     }
 
@@ -186,8 +197,6 @@ export default function Reporte() {
 
                     </div>
 
-
-
                     {/* SISTEMA OPERATIVO */}
 
                     <div className={styles.containerSelection}>
@@ -272,14 +281,39 @@ export default function Reporte() {
 
                     <div className={styles.containerSelection}>
 
-                        <label className={styles.adscripcion}>Antigüedad</label>
+                        <label className={styles.adscripcion}>Antiguedad</label>
 
-                        <button
-                            className={styles.toggle}
-                            onClick={() => setAntiguedadActiva(!antiguedadActiva)}
-                        >
-                            {antiguedadActiva ? "Desactivar" : "Activar"}
-                        </button>
+                        <Select
+                            options={antiguedad}
+                            getOptionLabel={(o) => o.antiguedad}
+                            getOptionValue={(o) => o.antiguedad}
+                            onChange={(o) =>
+                                agregar(o, antiguedadSeleccionada, setAntiguedadSeleccionada, "antiguedad")
+                            }
+                        />
+
+                        <div className={styles.lista}>
+
+                            {antiguedadSeleccionada.map((p) => (
+
+                                <div key={p.antiguedad} className={styles.chip}>
+
+                                    <span>{p.antiguedad}</span>
+
+                                    <button
+                                        className={styles.remove}
+                                        onClick={() =>
+                                            eliminar(p.antiguedad, antiguedadSeleccionada, setAntiguedadSeleccionada, "antiguedad")
+                                        }
+                                    >
+                                        ✕
+                                    </button>
+
+                                </div>
+
+                            ))}
+
+                        </div>
 
                     </div>
 
@@ -290,7 +324,7 @@ export default function Reporte() {
                     className={styles.button}
                     onClick={generarReporte}
                 >
-                    Generar reporte
+                    Buscar
                 </button>
 
             </div>
@@ -298,12 +332,24 @@ export default function Reporte() {
 
             <section className={styles.graficas}>
 
-                <Antiguedad />
-                <Uso />
-                <Procesador />
-                <SistemaOperativo />
+                <Antiguedad
+                    filtros={filtros}
+                />
+
+                <Uso
+                    filtros={filtros}
+                />
+
+                <Procesador
+                    filtros={filtros}
+                />
+
+                <SistemaOperativo
+                    filtros={filtros}
+                />
 
             </section>
+
 
         </>
     )
