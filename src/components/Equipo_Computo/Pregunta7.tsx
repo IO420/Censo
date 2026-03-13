@@ -1,5 +1,6 @@
 "use client";
 
+
 import { useState, useEffect } from "react";
 import Cookies from "js-cookie";
 import axios from "axios";
@@ -167,5 +168,7 @@ export default function Pregunta7() {
         </table>
       </div>
     </div>
+
+  
   );
 }
