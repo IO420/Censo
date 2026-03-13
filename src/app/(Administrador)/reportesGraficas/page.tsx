@@ -3,15 +3,13 @@
 import { useState } from "react";
 import DownloadReporteXLSX from "@/components/Dowload/Reporte";
 import Reporte from "@/components/reporteGraficas/reporte";
-import Antiguedad from "@/components/AntiguedadEquipo/Antiguedad";
 
 import "../../styles/layout/reporte.scss";
 
-type PreguntaKey = "antiguedad" | "adscripcion";
+type PreguntaKey = "antiguedad";
 
 const LABELS: Record<PreguntaKey, string> = {
   antiguedad: "Antigüedad",
-  adscripcion: "Antigüedad por Adscripcion"
 };
 
 export default function Page() {
@@ -20,10 +18,6 @@ export default function Page() {
   const renderPregunta = () => {
     switch (activeTab) {
       case "antiguedad":
-        return (
-          <Antiguedad />
-        );
-      case "adscripcion":
         return (
           <Reporte />
         );
