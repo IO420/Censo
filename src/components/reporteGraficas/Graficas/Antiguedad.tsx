@@ -14,11 +14,6 @@ import {
 } from "recharts";
 import Cookies from "js-cookie";
 
-type AdscripcionOption = {
-    id_adscripcion: string
-    adscripcion: string
-}
-
 interface Props {
     filtros: any
 }
@@ -28,6 +23,16 @@ interface AntiguedadData {
     antiguedad: string
     total: number
 }
+
+const colores = [
+    "#095bd6",
+    "#e63946",
+    "#2a9d8f",
+    "#f4a261",
+    "#8d5cf6",
+    "#ff006e"
+]
+
 const api_url = process.env.NEXT_PUBLIC_API_URL;
 
 export default function Antiguedad({ filtros }: Props) {
@@ -54,6 +59,31 @@ export default function Antiguedad({ filtros }: Props) {
 
     }, [filtros])
 
+    const tieneAdscripciones = data.some(d => d.adscripcion)
+
+    let dataTransformada = data
+    let adscripciones: string[] = []
+
+    if (tieneAdscripciones) {
+
+        adscripciones = [...new Set(data.map(d => d.adscripcion))]
+
+        dataTransformada = Object.values(
+            data.reduce((acc: any, item: any) => {
+
+                if (!acc[item.antiguedad]) {
+                    acc[item.antiguedad] = { antiguedad: item.antiguedad }
+                }
+
+                acc[item.antiguedad][item.adscripcion] = Number(item.total)
+
+                return acc
+
+            }, {})
+        )
+
+    }
+
     return (
         <div
             style={{
@@ -71,7 +101,7 @@ export default function Antiguedad({ filtros }: Props) {
             <ResponsiveContainer width="100%" aspect={2.5}>
 
                 <BarChart
-                    data={data}
+                    data={dataTransformada}
                     margin={{ top: 20 }}
                 >
                     <CartesianGrid strokeDasharray="3 3" />
@@ -81,7 +111,24 @@ export default function Antiguedad({ filtros }: Props) {
                     <YAxis />
                     <Tooltip />
                     <Legend />
-                    <Bar dataKey="total" fill="#095bd6" />
+                    {tieneAdscripciones ? (
+
+                        adscripciones.map((ads, i) => (
+                            <Bar
+                                key={ads}
+                                dataKey={ads}
+                                fill={colores[i % colores.length]}
+                            />
+                        ))
+
+                    ) : (
+
+                        <Bar
+                            dataKey="total"
+                            fill="#095bd6"
+                        />
+
+                    )}
 
                 </BarChart>
             </ResponsiveContainer>

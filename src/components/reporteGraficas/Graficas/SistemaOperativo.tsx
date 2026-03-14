@@ -4,16 +4,6 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
-type AdscripcionOption = {
-    id_adscripcion: string
-    adscripcion: string
-}
-
-type UsoOption = {
-    id_sistema_operativo: string
-    sistema_operativo: string
-}
-
 interface Props {
     filtros: any
 }
@@ -24,23 +14,58 @@ interface so {
     total: number;
 }
 
+const colores = [
+    "#095bd6",
+    "#e63946",
+    "#2a9d8f",
+    "#f4a261",
+    "#8d5cf6",
+    "#ff006e"
+]
+
+const api_url = process.env.NEXT_PUBLIC_API_URL;
+
 export default function SistemaOperativo({ filtros }: Props) {
     const [data, setData] = useState<so[]>([])
 
     useEffect(() => {
         const getAntiguedad = async () => {
-            const response = await axios.post("http://localhost:3001/equipos/grafica/so",filtros)
+            const response = await axios.post(`${api_url}/equipos/grafica/so`, filtros)
 
             setData(response.data)
         }
         getAntiguedad()
     }, [filtros])
 
+    const tieneAdscripciones = data.some(d => d.adscripcion)
+
+    let dataTransformada = data
+    let adscripciones: string[] = []
+
+    if (tieneAdscripciones) {
+
+        adscripciones = [...new Set(data.map(d => d.adscripcion))]
+
+        dataTransformada = Object.values(
+            data.reduce((acc: any, item: any) => {
+
+                if (!acc[item.so]) {
+                    acc[item.so] = { so: item.so }
+                }
+
+                acc[item.so][item.adscripcion] = Number(item.total)
+
+                return acc
+
+            }, {})
+        )
+    }
+
     return (
         <div style={{ width: "100%", background: "white", borderRadius: "10px", margin: "5px auto", padding: "1rem" }}>
             <h1 style={{ margin: "0" }}>SistemaOperativo</h1>
             <ResponsiveContainer width="100%" aspect={3.5}>
-                <BarChart data={data}
+                <BarChart data={dataTransformada}
                     width={500}
                     height={300}
                     margin={{
@@ -52,8 +77,24 @@ export default function SistemaOperativo({ filtros }: Props) {
                     <YAxis />
                     <Tooltip />
                     <Legend />
-                    <Bar dataKey="total" fill="#095bd6" />
+                    {tieneAdscripciones ? (
 
+                        adscripciones.map((ads, i) => (
+                            <Bar
+                                key={ads}
+                                dataKey={ads}
+                                fill={colores[i % colores.length]}
+                            />
+                        ))
+
+                    ) : (
+
+                        <Bar
+                            dataKey="total"
+                            fill="#095bd6"
+                        />
+
+                    )}
                 </BarChart>
             </ResponsiveContainer>
         </div>
