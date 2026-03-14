@@ -5,6 +5,7 @@ import Cookies from "js-cookie";
 import axios from "axios";
 import "./pregunta7.css";
 import ToggleButton from "../Toggle/ToggleButton";
+import MapaCalor from "./MapaCalor";
 
 type AntiguedadItem = {
   antiguedad: string | null;
@@ -166,6 +167,8 @@ export default function Pregunta7() {
           </tbody>
         </table>
       </div>
+      <MapaCalor />
     </div>
+    
   );
 }
