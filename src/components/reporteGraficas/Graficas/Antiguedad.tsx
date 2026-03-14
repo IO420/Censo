@@ -12,6 +12,7 @@ import {
     XAxis,
     YAxis
 } from "recharts";
+import Cookies from "js-cookie";
 
 type AdscripcionOption = {
     id_adscripcion: string
@@ -27,18 +28,22 @@ interface AntiguedadData {
     antiguedad: string
     total: number
 }
+const api_url = process.env.NEXT_PUBLIC_API_URL;
 
 export default function Antiguedad({ filtros }: Props) {
 
     const [data, setData] = useState<AntiguedadData[]>([])
 
     useEffect(() => {
+        const token = Cookies.get("token");
+        const headers = { Authorization: `Bearer ${token}` };
 
         const getAntiguedad = async () => {
 
             const response = await axios.post(
-                "http://localhost:3001/equipos/grafica/antiguedad",
-                filtros
+                `${api_url}/equipos/grafica/antiguedad`,
+                filtros,
+                { headers }
             )
 
             setData(response.data)

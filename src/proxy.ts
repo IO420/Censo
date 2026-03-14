@@ -35,6 +35,15 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/escaner",
+    "/agregarEquipo",
+    "/editar",
+    "/crearCuenta",
+    "/equipoComputo",
+    "/perifericos",
+    "/ranking",
+    "/historial",
+    "/cambiarPass"
   ],
 };
 //IO
