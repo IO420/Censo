@@ -18,7 +18,7 @@ function Header() {
     "/ranking",
   ];
   
-  const privateNav = ["/equipoComputo", "/crearCuenta", "/perifericos"];
+  const privateNav = ["/equipoComputo", "/crearCuenta", "/perifericos","/reportesGraficas"];
 
   return (
     <header className={header.header}>

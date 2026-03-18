@@ -21,11 +21,18 @@
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "react-hot-toast": "^2.6.0",
+<<<<<<< HEAD
     "react-leaflet": "^5.0.0"
+=======
+    "react-leaflet": "^5.0.0",
+    "react-select": "^5.10.2",
+    "recharts": "^3.8.0"
+>>>>>>> Lino
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@types/js-cookie": "^3.0.6",
+    "@types/leaflet": "^1.9.21",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
