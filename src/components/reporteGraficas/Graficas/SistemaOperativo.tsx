@@ -15,12 +15,12 @@ interface so {
 }
 
 const colores = [
-    "#095bd6",
-    "#e63946",
-    "#2a9d8f",
-    "#f4a261",
-    "#8d5cf6",
-    "#ff006e"
+    "#818CF8",
+    "#34D399",
+    "#FBBF24",
+    "#F87171",
+    "#67E8F9",
+    "#C084FC"
 ]
 
 const api_url = process.env.NEXT_PUBLIC_API_URL;
@@ -75,7 +75,9 @@ export default function SistemaOperativo({ filtros }: Props) {
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="so" fontSize={12} angle={30} textAnchor="start" hide />
                     <YAxis />
-                    <Tooltip />
+                    <Tooltip
+                        formatter={(value) => [`${value}`]}
+                    />                         
                     <Legend />
                     {tieneAdscripciones ? (
 

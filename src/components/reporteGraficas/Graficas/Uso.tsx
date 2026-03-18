@@ -15,12 +15,12 @@ interface UsoData {
 }
 
 const colores = [
-    "#095bd6",
-    "#e63946",
-    "#2a9d8f",
-    "#f4a261",
-    "#8d5cf6",
-    "#ff006e"
+    "#818CF8",
+    "#34D399",
+    "#FBBF24",
+    "#F87171",
+    "#67E8F9",
+    "#C084FC"
 ]
 
 const api_url = process.env.NEXT_PUBLIC_API_URL;
@@ -64,7 +64,7 @@ export default function Uso({ filtros }: Props) {
     }
 
     return (
-        <div style={{ minWidth: "570px", background: "white", borderRadius: "10px", margin: "5px auto", padding: "1rem" }}>
+        <div style={{ minWidth: "570px", background: "white", borderRadius: "10px", padding: "1rem" }}>
             <h1 style={{ margin: "0" }}>Uso</h1>
             <ResponsiveContainer width="100%" aspect={2.5} minHeight={220}>
                 <BarChart data={dataTransformada}
@@ -77,7 +77,9 @@ export default function Uso({ filtros }: Props) {
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="uso" fontSize={12} />
                     <YAxis />
-                    <Tooltip />
+                    <Tooltip
+                        formatter={(value) => [`${value}`]}
+                    />                    
                     <Legend />
                     {tieneAdscripciones ? (
 

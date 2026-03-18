@@ -11,6 +11,7 @@ import SistemaOperativo from "./Graficas/SistemaOperativo"
 import Uso from "./Graficas/Uso"
 
 import Cookies from "js-cookie";
+import TableAntiguedad from "./Tablas/Antiguedad"
 const api_url = process.env.NEXT_PUBLIC_API_URL;
 
 type AdscripcionOption = {
@@ -58,18 +59,18 @@ export default function Reporte() {
     useEffect(() => {
 
         const cargarDatos = async () => {
-        const token = Cookies.get("token");
-        const headers = { Authorization: `Bearer ${token}` };
+            const token = Cookies.get("token");
+            const headers = { Authorization: `Bearer ${token}` };
             const [
                 adscripcionRes,
                 procesadorRes,
                 usoRes,
                 soRes,
             ] = await Promise.all([
-                axios.get(`${api_url}/equipos/adscripciones`,{ headers }),
-                axios.get(`${api_url}/equipos/procesador-tipo-equipos`,{ headers }),
-                axios.get(`${api_url}/equipos/usos`,{ headers }),
-                axios.get(`${api_url}/equipos/sistemas-operativos`,{ headers }),
+                axios.get(`${api_url}/equipos/adscripciones`, { headers }),
+                axios.get(`${api_url}/equipos/procesador-tipo-equipos`, { headers }),
+                axios.get(`${api_url}/equipos/usos`, { headers }),
+                axios.get(`${api_url}/equipos/sistemas-operativos`, { headers }),
             ])
 
             setAdscripciones(adscripcionRes.data)
@@ -349,6 +350,9 @@ export default function Reporte() {
                 <SistemaOperativo
                     filtros={filtros}
                 />
+
+                <TableAntiguedad filtros={filtros} count={true}/>
+                <TableAntiguedad filtros={filtros} count={false}/>
 
             </section>
 

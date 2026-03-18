@@ -15,12 +15,12 @@ interface procesador {
 }
 
 const colores = [
-    "#095bd6",
-    "#e63946",
-    "#2a9d8f",
-    "#f4a261",
-    "#8d5cf6",
-    "#ff006e"
+    "#818CF8",
+    "#34D399",
+    "#FBBF24",
+    "#F87171",
+    "#67E8F9",
+    "#C084FC"
 ]
 
 const api_url = process.env.NEXT_PUBLIC_API_URL;
@@ -64,7 +64,7 @@ export default function Procesador({ filtros }: Props) {
     return (
         <div style={{ width: "100%", background: "white", borderRadius: "10px", margin: "5px auto", padding: "1rem" }}>
             <h1 style={{ margin: "0" }}>Procesador</h1>
-            <ResponsiveContainer width="100%" aspect={3.5} minHeight={270}>
+            <ResponsiveContainer width="100%" aspect={3.5}>
                 <BarChart data={dataTransformada}
                     width={500}
                     height={300}
@@ -76,7 +76,9 @@ export default function Procesador({ filtros }: Props) {
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="procesador" fontSize={12} angle={40} textAnchor="start" hide />
                     <YAxis />
-                    <Tooltip />
+                    <Tooltip
+                        formatter={(value) => [`${value}`]}
+                    />     
                     <Legend />
                     {tieneAdscripciones ? (
 

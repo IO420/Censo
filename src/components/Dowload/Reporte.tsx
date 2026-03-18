@@ -8,7 +8,7 @@ export default function DownloadReporteXLSX() {
   const [loading, setLoading] = useState(false);
 
   const handleDownload = async () => {
-    setLoading(true); // 🔹 Activa loader
+    setLoading(true);
     const token = Cookies.get("token");
     const headers = { Authorization: `Bearer ${token}` };
 
@@ -37,7 +37,7 @@ export default function DownloadReporteXLSX() {
       console.error(error);
       alert("Hubo un problema al descargar el archivo.");
     } finally {
-      setLoading(false); // 🔹 Reactiva botón y oculta loader
+      setLoading(false);
     }
   };
 
@@ -45,10 +45,10 @@ export default function DownloadReporteXLSX() {
     <button
       className={styles.downloadBtn}
       onClick={handleDownload}
-      disabled={loading} // 🔹 Botón deshabilitado
+      disabled={loading} 
     >
       {loading ? (
-        <div className={styles.loader}></div> // 🔹 Icono de cargando
+        <div className={styles.loader}></div>
       ) : (
         <img src="/excel.svg" alt="Excel" className={styles.iconExcel} width={30} height={30}/>
       )}
