@@ -3,8 +3,8 @@ import type { NextRequest } from "next/server";
 import { jwtDecode } from "jwt-decode";
 
 const permisos: Record<number, string[]> = {
-  1: ["/crearCuenta", "/equipoComputo", "/perifericos","/escaner", "/agregarEquipo", "/editar","/historial","/ranking","/cambiarPass","/reportesGraficas"],
-  2: ["/escaner", "/agregarEquipo", "/editar","/historial","/ranking","/cambiarPass"],
+  1: ["/crearCuenta", "/equipoComputo", "/perifericos", "/escaner", "/hotmap", "/agregarEquipo", "/editar", "/historial", "/ranking", "/cambiarPass", "/reportesGraficas"],
+  2: ["/escaner", "/agregarEquipo", "/editar", "/historial", "/ranking", "/cambiarPass"],
 };
 
 export function proxy(request: NextRequest) {
@@ -35,7 +35,15 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-
+    "/escaner",
+    "/agregarEquipo",
+    "/editar",
+    "/crearCuenta",
+    "/equipoComputo",
+    "/perifericos",
+    "/ranking",
+    "/historial",
+    "/cambiarPass"
   ],
 };
 //IO
