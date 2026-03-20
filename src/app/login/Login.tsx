@@ -39,7 +39,7 @@ export default function Login() {
       if (tipo === 2) {
         router.push("/escaner");
       } else if (tipo === 1) {
-        router.push("/equipoComputo");
+        router.push("/reportesGraficas");
       } else {
         toast.error("Tipo de usuario no válido");
       }

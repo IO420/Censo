@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import DownloadReporteXLSX from "@/components/Dowload/Reporte";
 import Reporte from "@/components/reporteGraficas/reporte";
 
 import "../../styles/layout/reporte.scss";

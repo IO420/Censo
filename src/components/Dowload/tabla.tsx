@@ -14,6 +14,7 @@ export default function DownloadTable({ filtros,count }: Props) {
   const [loading, setLoading] = useState(false);
 
   const handleDownload = async () => {
+    if(!filtros.length){return}
     setLoading(true);
 
     const token = Cookies.get("token");
